@@ -1,0 +1,25 @@
+version: "2"
+sql:
+  - engine: "sqlite"
+    schema: "db/migrations"
+    queries: "db/queries/posts"
+    gen:
+      go:
+        package: "queries"
+        out: "internal/post/queries"
+
+  - engine: "sqlite"
+    schema: "db/migrations"
+    queries: "db/queries/tags"
+    gen:
+      go:
+        package: "queries"
+        out: "internal/tag/queries"
+
+  - engine: "sqlite"
+    schema: "db/migrations"
+    queries: "db/queries/users"
+    gen:
+      go:
+        package: "queries"
+        out: "internal/user/queries"
