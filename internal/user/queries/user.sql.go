@@ -15,8 +15,12 @@ VALUES (1, ?1)
 ON CONFLICT (id) DO NOTHING
 `
 
-func (q *Queries) CreateAdminUser(ctx context.Context, passwordHash string) (int64, error) {
-	result, err := q.db.ExecContext(ctx, createAdminUser, passwordHash)
+type CreateAdminUserParams struct {
+	PasswordHash string
+}
+
+func (q *Queries) CreateAdminUser(ctx context.Context, arg CreateAdminUserParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, createAdminUser, arg.PasswordHash)
 	if err != nil {
 		return 0, err
 	}

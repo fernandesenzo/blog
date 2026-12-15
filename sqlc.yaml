@@ -7,6 +7,11 @@ sql:
       go:
         package: "queries"
         out: "internal/post/queries"
+        emit_interface: true
+        omit_unused_structs: true
+        emit_empty_slices: true
+        query_parameter_limit: 0
+        emit_pointers_for_null_types: true
 
   - engine: "sqlite"
     schema: "db/migrations"
@@ -15,6 +20,11 @@ sql:
       go:
         package: "queries"
         out: "internal/tag/queries"
+        emit_interface: true
+        omit_unused_structs: true
+        emit_empty_slices: true
+        query_parameter_limit: 0
+        emit_pointers_for_null_types: true
 
   - engine: "sqlite"
     schema: "db/migrations"
@@ -23,3 +33,8 @@ sql:
       go:
         package: "queries"
         out: "internal/user/queries"
+        emit_interface: true
+        omit_unused_structs: true
+        emit_empty_slices: true
+        query_parameter_limit: 0
+        emit_pointers_for_null_types: true

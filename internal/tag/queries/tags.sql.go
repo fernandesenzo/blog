@@ -25,7 +25,7 @@ func (q *Queries) ListTags(ctx context.Context) ([]Tag, error) {
 		return nil, err
 	}
 	defer rows.Close()
-	var items []Tag
+	items := []Tag{}
 	for rows.Next() {
 		var i Tag
 		if err := rows.Scan(

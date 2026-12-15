@@ -7,7 +7,6 @@ package queries
 
 import (
 	"context"
-	"database/sql"
 )
 
 const addTagToPost = `-- name: AddTagToPost :execrows
@@ -67,8 +66,12 @@ DELETE FROM post_tags
 WHERE post_id = ?1
 `
 
-func (q *Queries) DeletePostTagsForPost(ctx context.Context, postID string) (int64, error) {
-	result, err := q.db.ExecContext(ctx, deletePostTagsForPost, postID)
+type DeletePostTagsForPostParams struct {
+	PostID string
+}
+
+func (q *Queries) DeletePostTagsForPost(ctx context.Context, arg DeletePostTagsForPostParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, deletePostTagsForPost, arg.PostID)
 	if err != nil {
 		return 0, err
 	}
@@ -84,8 +87,12 @@ WHERE posts.id = ?1
     AND posts.status = 'PUBLISHED'
 `
 
-func (q *Queries) PausePost(ctx context.Context, id string) (int64, error) {
-	result, err := q.db.ExecContext(ctx, pausePost, id)
+type PausePostParams struct {
+	ID string
+}
+
+func (q *Queries) PausePost(ctx context.Context, arg PausePostParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, pausePost, arg.ID)
 	if err != nil {
 		return 0, err
 	}
@@ -102,8 +109,12 @@ WHERE posts.id = ?1
     AND posts.status = 'DRAFT'
 `
 
-func (q *Queries) PublishDraft(ctx context.Context, id string) (int64, error) {
-	result, err := q.db.ExecContext(ctx, publishDraft, id)
+type PublishDraftParams struct {
+	ID string
+}
+
+func (q *Queries) PublishDraft(ctx context.Context, arg PublishDraftParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, publishDraft, arg.ID)
 	if err != nil {
 		return 0, err
 	}
@@ -164,7 +175,7 @@ type SearchAdminPostsRow struct {
 	Status      string
 	CreatedAt   string
 	UpdatedAt   string
-	PublishedAt sql.NullString
+	PublishedAt *string
 }
 
 func (q *Queries) SearchAdminPosts(ctx context.Context, arg SearchAdminPostsParams) ([]SearchAdminPostsRow, error) {
@@ -180,7 +191,7 @@ func (q *Queries) SearchAdminPosts(ctx context.Context, arg SearchAdminPostsPara
 		return nil, err
 	}
 	defer rows.Close()
-	var items []SearchAdminPostsRow
+	items := []SearchAdminPostsRow{}
 	for rows.Next() {
 		var i SearchAdminPostsRow
 		if err := rows.Scan(
@@ -252,7 +263,7 @@ type SearchPostByKeywordsRow struct {
 	Slug        string
 	Title       string
 	Excerpt     string
-	PublishedAt sql.NullString
+	PublishedAt *string
 }
 
 func (q *Queries) SearchPostByKeywords(ctx context.Context, arg SearchPostByKeywordsParams) ([]SearchPostByKeywordsRow, error) {
@@ -268,7 +279,7 @@ func (q *Queries) SearchPostByKeywords(ctx context.Context, arg SearchPostByKeyw
 		return nil, err
 	}
 	defer rows.Close()
-	var items []SearchPostByKeywordsRow
+	items := []SearchPostByKeywordsRow{}
 	for rows.Next() {
 		var i SearchPostByKeywordsRow
 		if err := rows.Scan(
@@ -335,7 +346,7 @@ type SearchPublishedPostsRow struct {
 	Slug        string
 	Title       string
 	Excerpt     string
-	PublishedAt sql.NullString
+	PublishedAt *string
 }
 
 func (q *Queries) SearchPublishedPosts(ctx context.Context, arg SearchPublishedPostsParams) ([]SearchPublishedPostsRow, error) {
@@ -350,7 +361,7 @@ func (q *Queries) SearchPublishedPosts(ctx context.Context, arg SearchPublishedP
 		return nil, err
 	}
 	defer rows.Close()
-	var items []SearchPublishedPostsRow
+	items := []SearchPublishedPostsRow{}
 	for rows.Next() {
 		var i SearchPublishedPostsRow
 		if err := rows.Scan(
@@ -382,8 +393,12 @@ WHERE posts.id = ?1
     AND posts.status = 'PAUSED'
 `
 
-func (q *Queries) UnpausePost(ctx context.Context, id string) (int64, error) {
-	result, err := q.db.ExecContext(ctx, unpausePost, id)
+type UnpausePostParams struct {
+	ID string
+}
+
+func (q *Queries) UnpausePost(ctx context.Context, arg UnpausePostParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, unpausePost, arg.ID)
 	if err != nil {
 		return 0, err
 	}
